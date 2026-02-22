@@ -25,7 +25,7 @@ export class RNSoundEngine implements SoundEngine {
             const key = this.cacheKey(soundType, noteId)
             const sound = new Sound(
               `${noteId}.wav`,
-              `sounds/${soundType}`,
+              `asset:/sounds/${soundType}`,
               error => {
                 if (error) {
                   console.warn(`[SoundEngine] Failed to load: ${key}`, error)
@@ -60,7 +60,7 @@ export class RNSoundEngine implements SoundEngine {
     this.currentSound = sound
     this.stopTimer = setTimeout(() => {
       if (this.currentSound === sound) {
-        sound.stop()
+        sound.pause()
         this.currentSound = null
       }
     }, durationMs)
@@ -72,7 +72,7 @@ export class RNSoundEngine implements SoundEngine {
       this.stopTimer = null
     }
     if (this.currentSound) {
-      this.currentSound.stop()
+      this.currentSound.pause()
       this.currentSound = null
     }
   }

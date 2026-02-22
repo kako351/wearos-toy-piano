@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react'
 import {View, Text, TouchableOpacity, StyleSheet, StatusBar} from 'react-native'
-import {Keyboard} from './components/Keyboard'
+import {Keyboard, KEYBOARD_HEIGHT} from './components/Keyboard'
 import {usePiano} from './pianoUseCase'
 import {SoundEngine} from '../../engines/sound/SoundEngine'
 
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   keyboardWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    height: KEYBOARD_HEIGHT,
+    alignSelf: 'stretch',
   },
 })

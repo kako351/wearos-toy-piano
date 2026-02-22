@@ -26,7 +26,7 @@ const BLACK_KEY_LEFT_WHITE_INDEX: Partial<Record<NoteId, number>> = {
 const MARGIN = 2 // horizontal margin per white key (×2 for both sides)
 const KEY_SPACING = MARGIN * 2 // total horizontal space around each white key
 
-const KEYBOARD_HEIGHT = WHITE_KEY_HEIGHT + 8
+export const KEYBOARD_HEIGHT = WHITE_KEY_HEIGHT + 8
 const KEYBOARD_WIDTH = 7 * (WHITE_KEY_WIDTH + KEY_SPACING)
 
 interface KeyboardProps {
@@ -56,7 +56,7 @@ export const Keyboard: React.FC<KeyboardProps> = ({pressedKey, onPress}) => {
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.scrollContent}
-      scrollEnabled={KEYBOARD_WIDTH > 380}>
+      >
       <View style={[styles.keyboardContainer, {width: KEYBOARD_WIDTH, height: KEYBOARD_HEIGHT}]}>
         {/* White keys row */}
         <View style={styles.whiteKeysRow}>
