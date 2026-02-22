@@ -8,10 +8,14 @@
 	"initializeCommand": "touch ${localEnv:HOME}/.claude.json",
 	"mounts": [
 		"source=${localEnv:HOME}/.claude,target=/root/.claude,type=bind,consistency=cached",
-		"source=${localEnv:HOME}/.claude.json,target=/root/.claude.json,type=bind,consistency=cached"
+		"source=${localEnv:HOME}/.claude.json,target=/root/.claude.json,type=bind,consistency=cached",
+		"source=${localEnv:HOME}/.cache/claude,target=/root/.cache/claude,type=bind,consistency=cached",
+		"source=${localEnv:HOME}/.local/state/claude,target=/root/.local/state/claude,type=bind,consistency=cached",
+		"source=${localEnv:HOME}/.local/share/claude,target=/root/.local/share/claude,type=bind,consistency=cached",
+		"source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume"
 	],
 	"remoteEnv": {
 		"ADB_SERVER_SOCKET": "tcp:host.docker.internal:5037"
 	},
-	"postCreateCommand": "npm ci"
+	"postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/scripts/validate-claude-settings.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/install-claude-code.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/persist-bash-history.sh && if [ -f requirements.txt ]; then python3 -m pip install -r requirements.txt; fi && npm ci"
 }
