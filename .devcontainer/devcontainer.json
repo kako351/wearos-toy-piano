@@ -17,5 +17,5 @@
 	"remoteEnv": {
 		"ADB_SERVER_SOCKET": "tcp:host.docker.internal:5037"
 	},
-	"postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/scripts/validate-claude-settings.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/install-claude-code.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/persist-bash-history.sh && if [ -f requirements.txt ]; then python3 -m pip install -r requirements.txt; fi && npm ci"
+	"postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/scripts/validate-claude-settings.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/install-claude-code.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/persist-bash-history.sh && bash ${containerWorkspaceFolder}/.devcontainer/scripts/setup-android-build.sh && if [ -f requirements.txt ]; then python3 -m pip install -r requirements.txt; fi && npm ci"
 }

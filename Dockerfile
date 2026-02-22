@@ -25,7 +25,9 @@ RUN npm install -g @anthropic-ai/claude-code
 
 # --- Android SDK ---
 ENV ANDROID_HOME=/opt/android-sdk
-ENV PATH="${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools:${PATH}"
+# Keep /usr/bin ahead of SDK platform-tools so arm64-compatible apt adb is used.
+# The platform-tools adb binary can be x86_64-only and fail in arm64 devcontainers.
+ENV PATH="/usr/bin:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools:${PATH}"
 
 RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
     wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip && \
