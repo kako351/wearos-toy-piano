@@ -15,6 +15,7 @@ yarn-debug.log
 # React Native
 # Build artifacts
 android/app/build/
+android/app/.cxx/
 android/build/
 android/.gradle/
 android/local.properties
