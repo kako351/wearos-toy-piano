@@ -1,16 +1,16 @@
-import React, {useMemo} from 'react'
-import {View, Text, TouchableOpacity, StyleSheet, StatusBar} from 'react-native'
-import {Keyboard, KEYBOARD_HEIGHT} from './components/Keyboard'
-import {usePiano} from './pianoUseCase'
-import {SoundEngine} from '../../engines/sound/SoundEngine'
+import React, { useMemo } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
+import { Keyboard, KEYBOARD_HEIGHT } from './components/Keyboard';
+import { usePiano } from './pianoUseCase';
+import { SoundEngine } from '../../engines/sound/SoundEngine';
 
 interface PianoScreenProps {
-  engine: SoundEngine
+  engine: SoundEngine;
 }
 
-export const PianoScreen: React.FC<PianoScreenProps> = ({engine}) => {
-  const {state, pressKey, toggleSound} = usePiano(engine)
-  const {soundType, pressedKey} = state
+export const PianoScreen: React.FC<PianoScreenProps> = ({ engine }) => {
+  const { state, pressKey, toggleSound } = usePiano(engine);
+  const { soundType, pressedKey } = state;
 
   return (
     <View style={styles.root}>
@@ -21,7 +21,8 @@ export const PianoScreen: React.FC<PianoScreenProps> = ({engine}) => {
         <TouchableOpacity
           style={[styles.toggleBtn, soundType === 'toy' && styles.toggleBtnActive]}
           onPress={toggleSound}
-          disabled={soundType === 'toy'}>
+          disabled={soundType === 'toy'}
+        >
           <Text style={[styles.toggleLabel, soundType === 'toy' && styles.toggleLabelActive]}>
             TOY
           </Text>
@@ -30,7 +31,8 @@ export const PianoScreen: React.FC<PianoScreenProps> = ({engine}) => {
         <TouchableOpacity
           style={[styles.toggleBtn, soundType === 'piano' && styles.toggleBtnActive]}
           onPress={toggleSound}
-          disabled={soundType === 'piano'}>
+          disabled={soundType === 'piano'}
+        >
           <Text style={[styles.toggleLabel, soundType === 'piano' && styles.toggleLabelActive]}>
             PIANO
           </Text>
@@ -42,42 +44,42 @@ export const PianoScreen: React.FC<PianoScreenProps> = ({engine}) => {
         <Keyboard pressedKey={pressedKey} onPress={pressKey} />
       </View>
     </View>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
+  keyboardWrapper: {
+    alignSelf: 'stretch',
+    height: KEYBOARD_HEIGHT,
+  },
   root: {
-    flex: 1,
-    backgroundColor: '#111111',
     alignItems: 'center',
+    backgroundColor: '#111111',
+    flex: 1,
     justifyContent: 'center',
   },
-  toggleRow: {
-    flexDirection: 'row',
-    marginBottom: 10,
-    borderRadius: 20,
-    backgroundColor: '#2A2A2A',
-    padding: 3,
-  },
   toggleBtn: {
-    paddingVertical: 5,
-    paddingHorizontal: 14,
     borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
   },
   toggleBtnActive: {
     backgroundColor: '#4A90D9',
   },
   toggleLabel: {
+    color: '#888888',
     fontSize: 11,
     fontWeight: '700',
-    color: '#888888',
     letterSpacing: 0.8,
   },
   toggleLabelActive: {
     color: '#FFFFFF',
   },
-  keyboardWrapper: {
-    height: KEYBOARD_HEIGHT,
-    alignSelf: 'stretch',
+  toggleRow: {
+    backgroundColor: '#2A2A2A',
+    borderRadius: 20,
+    flexDirection: 'row',
+    marginBottom: 10,
+    padding: 3,
   },
-})
+});
