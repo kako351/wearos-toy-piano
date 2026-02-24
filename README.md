@@ -1,3 +1,5 @@
+<image src="images/icon.png" width=300 style="display: block;margin: 20px auto 50px;"/>
+
 # Wear OS Toy Piano
 
 Wear OS 向けのシンプルなトイピアノアプリです。React Native で構築されており、スマートウォッチのタッチディスプレイで1オクターブの鍵盤を演奏できます。
