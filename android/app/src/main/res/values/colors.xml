@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- アイコン背景色（icon.pngの背景と同じ緑系） -->
+    <color name="ic_launcher_background">#6BAE8E</color>
+</resources>
