@@ -1,4 +1,4 @@
-<image src="images/icon.png" width=300 style="display: block;margin: 20px auto 50px;"/>
+<p align="center"><img src="images/icon.png" width=150px /></p>
 
 # Wear OS Toy Piano
 
