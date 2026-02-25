@@ -1,4 +1,4 @@
-package com.toypiano
+package com.kako351.toypiano.wear
 
 import android.app.Application
 import com.facebook.react.PackageList

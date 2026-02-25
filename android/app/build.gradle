@@ -3,7 +3,8 @@ apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
 react {
-    hermesCommand = "$rootDir/../node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
+    def isLinux = System.properties['os.name'].toLowerCase().contains('linux')
+    hermesCommand = "$rootDir/../node_modules/hermes-compiler/hermesc/${isLinux ? 'linux64-bin' : 'osx-bin'}/hermesc"
     autolinkLibrariesWithApp()
 }
 
@@ -12,9 +13,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.toypiano"
+    namespace "com.kako351.toypiano.wear"
     defaultConfig {
-        applicationId "com.toypiano"
+        applicationId "com.kako351.toypiano.wear"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
         versionCode 1
