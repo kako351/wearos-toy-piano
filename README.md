@@ -1,5 +1,7 @@
 <p align="center"><img src="images/icon.png" width=150px /></p>
 
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.kako351.toypiano.wear&pcampaignid=web_share" target="_blank"><img src="images/GetItOnGooglePlay_Badge_Web_color_Japanese.png" width=250px /></a></p>
+
 # Wear OS Toy Piano
 
 Wear OS 向けのシンプルなトイピアノアプリです。React Native で構築されており、スマートウォッチのタッチディスプレイで1オクターブの鍵盤を演奏できます。
