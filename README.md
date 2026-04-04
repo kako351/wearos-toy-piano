@@ -1,6 +1,6 @@
 <p align="center"><img src="images/icon.png" width=150px /></p>
 
-<p align="center"><a href="https://play.google.com/store/apps/details?id=com.kako351.toypiano.wear&pcampaignid=web_share" target="_blank"><img src="images/GetItOnGooglePlay_Badge_Web_color_Japanese.png" width=250px /></a></p>
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.kako351.toypiano.wear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer"><img src="images/GetItOnGooglePlay_Badge_Web_color_Japanese.png" width=250px /></a></p>
 
 # Wear OS Toy Piano
 
